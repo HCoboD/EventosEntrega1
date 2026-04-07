@@ -1,0 +1,46 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class GlobalSettings <<DjangoModel>> {
+  +moneda: str
+  +impuestos_pct: Decimal
+  +max_asistentes: int
+  +notificaciones: bool
+  +mantenimiento: bool
+  +actualizado_en: datetime
+  --
+  +load(): GlobalSettings
+  +save(): void
+}
+
+class GlobalConfigDTO <<dataclass,frozen>> {
+  +moneda: str
+  +impuestos_pct: float
+  +max_asistentes: int
+  +notificaciones: bool
+  +mantenimiento: bool
+}
+
+class ConfiguracionGlobal <<Singleton>> {
+  -{static} _instance: ConfiguracionGlobal
+  -{static} _cache_key: str
+  --
+  +__new__(): ConfiguracionGlobal
+  +get(): GlobalConfigDTO
+  +refresh(): void
+}
+
+ConfiguracionGlobal ..> GlobalSettings : lee (load)
+ConfiguracionGlobal ..> GlobalConfigDTO : devuelve
+
+note right of ConfiguracionGlobal
+Singleton de acceso:
+- garantiza 1 instancia en runtime
+- cachea DTO
+end note
+
+note right of GlobalSettings
+Singleton en BD:
+- se fuerza pk=1
+end note
+@enduml

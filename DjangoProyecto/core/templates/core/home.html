@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Plataforma de eventos</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__logo">E</div>
+        <div class="brand__text">
+          <div class="brand__title">Plataforma de eventos</div>
+          <div class="brand__subtitle">Gestión interna · Django</div>
+        </div>
+      </div>
+
+      <nav class="topnav">
+        <a class="topnav__link" href="/admin/">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero hero--top-center">
+      <h1>Panel principal</h1>
+      <p>Gestiona tus eventos desde aquí.</p>
+
+      <div class="actions actions--center">
+        <a class="btn btn--primary" href="/eventos/">Ver eventos</a>
+        <a class="btn btn--ghost" href="/eventos/nuevo/">Crear evento</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <a class="card" href="/api/">
+        <div class="card__title">API root</div>
+        <div class="card__desc">Punto de entrada de la API REST.</div>
+        <div class="card__meta">/api/</div>
+      </a>
+
+      <a class="card" href="/api/eventos/">
+        <div class="card__title">Eventos (API)</div>
+        <div class="card__desc">Listado CRUD de eventos vía DRF.</div>
+        <div class="card__meta">/api/eventos/</div>
+      </a>
+
+      <a class="card" href="/admin/">
+        <div class="card__title">Admin</div>
+        <div class="card__desc">Panel administrativo de Django.</div>
+        <div class="card__meta">/admin/</div>
+      </a>
+    </section>
+
+    <footer class="footer">
+      <span>Proyecto: EventosDjango</span>
+      <span class="dot">·</span>
+      <span>Tema oscuro</span>
+    </footer>
+  </main>
+</body>
+</html>

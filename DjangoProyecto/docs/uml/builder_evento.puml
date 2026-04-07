@@ -1,0 +1,57 @@
+@startuml
+title Builder - Construcción de EventoDraft
+
+class EventoDraft {
+  +nombre: str
+  +fecha: date
+  +asistentes_max: int
+  +tipo_id: int?
+  +ubicacion_id: int?
+  +servicio_ids: list[int]
+  +catering: bool
+  +escenario: bool
+  +iluminacion: bool
+  +seguridad: bool
+  +streaming: bool
+  +decoracion: bool
+  +servicios_adicionales: str
+}
+
+class EventoBuilder {
+  -_draft: EventoDraft?
+  --
+  +reset(nombre, fecha, asistentes_max): EventoBuilder
+  +set_tipo(tipo_id): EventoBuilder
+  +set_ubicacion(ubicacion_id): EventoBuilder
+  +add_servicios(servicio_ids): EventoBuilder
+  +with_catering(enabled=True): EventoBuilder
+  +with_escenario(enabled=True): EventoBuilder
+  +with_iluminacion(enabled=True): EventoBuilder
+  +with_seguridad(enabled=True): EventoBuilder
+  +with_streaming(enabled=True): EventoBuilder
+  +with_decoracion(enabled=True): EventoBuilder
+  +set_servicios_adicionales(text): EventoBuilder
+  +build(): EventoDraft
+}
+
+class EventoConferenciaBuilder {
+  +defaults(): EventoConferenciaBuilder
+}
+
+class EventoBodaBuilder {
+  +defaults(): EventoBodaBuilder
+}
+
+class DirectorEvento {
+  +builder: EventoBuilder
+  --
+  +construir_conferencia_completa(...): EventoDraft
+  +construir_boda_sin_streaming(...): EventoDraft
+}
+
+EventoConferenciaBuilder --|> EventoBuilder
+EventoBodaBuilder --|> EventoBuilder
+
+DirectorEvento o--> EventoBuilder : usa
+EventoBuilder o--> EventoDraft : construye
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+title Prototype - Clonado de Evento
+
+class EventoCloneOptions {
+  +nombre: str?
+  +fecha: str?
+  +asistentes_max: int?
+  +ubicacion_id: int?
+  +tipo_id: int?
+}
+
+class EventoPrototype {
+  -evento: Evento
+  --
+  +clonar(organizador_id, overrides: EventoCloneOptions?): Evento
+}
+
+class Evento
+class ConfiguracionEvento
+class Servicio
+
+EventoPrototype o--> Evento : original
+
+Evento "1" o-- "0..1" ConfiguracionEvento : configuracion
+Evento "0..*" o-- "0..*" Servicio : servicios (M2M)
+
+EventoPrototype ..> EventoCloneOptions : overrides
+@enduml

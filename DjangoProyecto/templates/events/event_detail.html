@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Detalle evento{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-0">{{ object.nombre }}</h1>
+    <div class="text-muted">{{ object.fecha }}</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary" href="{% url 'event-edit' object.pk %}">Editar</a>
+    <a class="btn btn-outline-secondary" href="{% url 'event-list' %}">Volver</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">Información</h2>
+        <ul class="list-unstyled mb-0">
+          <li><strong>Tipo:</strong> {{ object.tipo }}</li>
+          <li><strong>Ubicación:</strong> {{ object.ubicacion }}</li>
+          <li><strong>Asistentes máx:</strong> {{ object.asistentes_max }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">Servicios</h2>
+        {% if object.servicios.all %}
+          <ul class="mb-0">
+            {% for s in object.servicios.all %}
+              <li>{{ s }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="text-muted">No hay servicios asociados.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
